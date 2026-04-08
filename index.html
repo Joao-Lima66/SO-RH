@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de RH - TechCorp Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .navbar {
+            background: rgba(0, 0, 0, 0.1) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 15px 15px 0 0;
+            color: white;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        .icon-box {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .stat-box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .hero {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .table {
+            margin-bottom: 0;
+        }
+        .table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-briefcase-fill"></i> TechCorp RH
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#empresa">Empresa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#departamentos">Departamentos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#funcionarios">Funcionários</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#estatisticas">Estatísticas</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container mt-5">
+        <div class="hero">
+            <h1><i class="bi bi-building"></i> Bem-vindo ao Sistema de RH</h1>
+            <p class="lead">Gerenciamento integrado de recursos humanos para TechCorp Solutions</p>
+        </div>
+    </div>
+
+    <!-- Informações da Empresa -->
+    <div class="container">
+        <section id="empresa" class="mb-5">
+            <h2 class="text-white mb-4"><i class="bi bi-info-circle"></i> Informações da Empresa</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-building"></i> TechCorp Solutions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <strong>CNPJ:</strong>
+                                    <p>12.345.678/0001-90</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Fundação:</strong>
+                                    <p>15 de Março de 2010</p>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <strong>Localização:</strong>
+                                    <p>São Paulo, Brasil</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Ramo:</strong>
+                                    <p>Tecnologia e Inovação</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <strong>Descrição:</strong>
+                                    <p>TechCorp Solutions é uma empresa líder em soluções tecnológicas, oferecendo serviços de desenvolvimento de software, consultoria em TI e transformação digital para empresas de diversos segmentos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Departamentos -->
+        <section id="departamentos" class="mb-5">
+            <h2 class="text-white mb-4"><i class="bi bi-diagram-3"></i> Departamentos</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-code-square"></i> Desenvolvimento</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Gerente:</strong> Carlos Silva</p>
+                            <p><strong>Funcionários:</strong> 25</p>
+                            <p><strong>Orçamento:</strong> R$ 500.000,00</p>
+                            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalDesenv">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-people-fill"></i> Recursos Humanos</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Gerente:</strong> Fernanda Costa</p>
+                            <p><strong>Funcionários:</strong> 8</p>
+                            <p><strong>Orçamento:</strong> R$ 150.000,00</p>
+                            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalRH">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-graph-up"></i> Marketing</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Gerente:</strong> Ana Paula Ribeiro</p>
+                            <p><strong>Funcionários:</strong> 12</p>
+                            <p><strong>Orçamento:</strong> R$ 200.000,00</p>
+                            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalMarketing">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-cash-coin"></i> Financeiro</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Gerente:</strong> Roberto Martins</p>
+                            <p><strong>Funcionários:</strong> 10</p>
+                            <p><strong>Orçamento:</strong> R$ 180.000,00</p>
+                            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalFinanceiro">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-shop"></i> Vendas</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Gerente:</strong> Mariana João</p>
+                            <p><strong>Funcionários:</strong> 18</p>
+                            <p><strong>Orçamento:</strong> R$ 300.000,00</p>
+                            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalVendas">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-cpu"></i> Infraestrutura</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Gerente:</strong> Lucas Oliveira</p>
+                            <p><strong>Funcionários:</strong> 7</p>
+                            <p><strong>Orçamento:</strong> R$ 250.000,00</p>
+                            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalInfra">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estatísticas -->
+        <section id="estatisticas" class="mb-5">
+            <h2 class="text-white mb-4"><i class="bi bi-bar-chart"></i> Estatísticas Gerais</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-box">
+                        <div class="icon-box"><i class="bi bi-people text-primary"></i></div>
+                        <div class="stat-number">80</div>
+                        <p class="text-muted">Funcionários Total</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-box">
+                        <div class="icon-box"><i class="bi bi-diagram-3 text-success"></i></div>
+                        <div class="stat-number">6</div>
+                        <p class="text-muted">Departamentos</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-box">
+                        <div class="icon-box"><i class="bi bi-cash-coin text-warning"></i></div>
+                        <div class="stat-number">R$ 1.58M</div>
+                        <p class="text-muted">Folha de Pagamento Anual</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-box">
+                        <div class="icon-box"><i class="bi bi-graph-up text-danger"></i></div>
+                        <div class="stat-number">95%</div>
+                        <p class="text-muted">Taxa de Ocupação</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Principais Funcionários -->
+        <section id="funcionarios" class="mb-5">
+            <h2 class="text-white mb-4"><i class="bi bi-person-lines-fill"></i> Diretoria e Gerência</h2>
+            <div class="mb-3">
+                <input type="text" id="filtroTabela" class="form-control" placeholder="Filtrar por nome, cargo ou departamento...">
+            </div>
+            <div class="table-container">
+                <table class="table table-hover" id="tabelaDiretoria">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Cargo</th>
+                            <th>Departamento</th>
+                            <th>Email</th>
+                            <th>Data de Admissão</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i class="bi bi-person-circle"></i> João Lima</td>
+                            <td>Diretor Executivo</td>
+                            <td>Diretoria</td>
+                            <td>joao.lima@techcorp.com</td>
+                            <td>15/03/2010</td>
+                        </tr>
+                        <tr>
+                            <td><i class="bi bi-person-circle"></i> Carlos Silva</td>
+                            <td>Gerente de Desenvolvimento</td>
+                            <td>Desenvolvimento</td>
+                            <td>carlos.silva@techcorp.com</td>
+                            <td>22/06/2015</td>
+                        </tr>
+                        <tr>
+                            <td><i class="bi bi-person-circle"></i> Fernanda Costa</td>
+                            <td>Gerente de RH</td>
+                            <td>Recursos Humanos</td>
+                            <td>fernanda.costa@techcorp.com</td>
+                            <td>10/01/2018</td>
+                        </tr>
+                        <tr>
+                            <td><i class="bi bi-person-circle"></i> Ana Paula Ribeiro</td>
+                            <td>Gerente de Marketing</td>
+                            <td>Marketing</td>
+                            <td>ana.paula@techcorp.com</td>
+                            <td>05/08/2016</td>
+                        </tr>
+                        <tr>
+                            <td><i class="bi bi-person-circle"></i> Roberto Martins</td>
+                            <td>Gerente Financeiro</td>
+                            <td>Financeiro</td>
+                            <td>roberto.martins@techcorp.com</td>
+                            <td>12/02/2014</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modais de Departamentos -->
+    <div class="modal fade" id="modalDesenv" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-code-square"></i> Departamento de Desenvolvimento</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Gerente:</strong> Carlos Silva</p>
+                    <p><strong>Funcionários:</strong> 25</p>
+                    <p><strong>Orçamento Anual:</strong> R$ 500.000,00</p>
+                    <p><strong>Descrição:</strong> Responsável pelo desenvolvimento de software, manutenção de sistemas e inovação tecnológica.</p>
+                    <p><strong>Localização:</strong> Prédio A - 2º Andar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalRH" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-people-fill"></i> Departamento de Recursos Humanos</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Gerente:</strong> Fernanda Costa</p>
+                    <p><strong>Funcionários:</strong> 8</p>
+                    <p><strong>Orçamento Anual:</strong> R$ 150.000,00</p>
+                    <p><strong>Descrição:</strong> Gerencia recrutamento, seleção, treinamento, desenvolvimento e bem-estar dos colaboradores.</p>
+                    <p><strong>Localização:</strong> Prédio A - 3º Andar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMarketing" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-graph-up"></i> Departamento de Marketing</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Gerente:</strong> Ana Paula Ribeiro</p>
+                    <p><strong>Funcionários:</strong> 12</p>
+                    <p><strong>Orçamento Anual:</strong> R$ 200.000,00</p>
+                    <p><strong>Descrição:</strong> Responsável por estratégias de marketing, comunicação, publicidade e marca da empresa.</p>
+                    <p><strong>Localização:</strong> Prédio B - 1º Andar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalFinanceiro" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-cash-coin"></i> Departamento Financeiro</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Gerente:</strong> Roberto Martins</p>
+                    <p><strong>Funcionários:</strong> 10</p>
+                    <p><strong>Orçamento Anual:</strong> R$ 180.000,00</p>
+                    <p><strong>Descrição:</strong> Gerencia contabilidade, controladoria, tesouraria e análise financeira da empresa.</p>
+                    <p><strong>Localização:</strong> Prédio B - 2º Andar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalVendas" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-shop"></i> Departamento de Vendas</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Gerente:</strong> Mariana João</p>
+                    <p><strong>Funcionários:</strong> 18</p>
+                    <p><strong>Orçamento Anual:</strong> R$ 300.000,00</p>
+                    <p><strong>Descrição:</strong> Responsável por estratégia de vendas, relacionamento com clientes e crescimento de receita.</p>
+                    <p><strong>Localização:</strong> Prédio B - 3º Andar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalInfra" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-cpu"></i> Departamento de Infraestrutura</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Gerente:</strong> Lucas Oliveira</p>
+                    <p><strong>Funcionários:</strong> 7</p>
+                    <p><strong>Orçamento Anual:</strong> R$ 250.000,00</p>
+                    <p><strong>Descrição:</strong> Gerencia infraestrutura de TI, segurança de dados, redes e suporte técnico.</p>
+                    <p><strong>Localização:</strong> Prédio A - Subsolo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2024 TechCorp Solutions - Sistema de RH. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
